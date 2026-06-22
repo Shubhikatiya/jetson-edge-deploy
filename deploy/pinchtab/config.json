@@ -1,0 +1,31 @@
+{
+  "server": {
+    "bind": "0.0.0.0",
+    "port": 9867,
+    "cookieSecure": false
+  },
+  "dashboard": {
+    "enabled": true
+  },
+  "bridge": {
+    "headless": true,
+    "executablePath": "",
+    "args": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-gpu",
+      "--disable-software-rasterizer"
+    ]
+  },
+  "security": {
+    "idpi": {
+      "enabled": true,
+      "allowLocalhost": true,
+      "allowedOrigins": []
+    },
+    "attach": {
+      "enabled": false
+    }
+  }
+}

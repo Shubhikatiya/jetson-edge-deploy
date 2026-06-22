@@ -1,0 +1,83 @@
+# Minimal SearXNG Settings for Jetson Orin NX
+# Includes all required fields to prevent KeyError crashes.
+
+general:
+  debug: false
+  instance_name: "Jetson Search"
+  contact_url: false
+  donation_url: false
+  enable_metrics: false
+
+search:
+  safe_search: 1
+  autocomplete: "duckduckgo"
+  default_lang: "en"
+  formats:
+    - html
+    - json
+
+server:
+  port: 8080
+  bind_address: "0.0.0.0"
+  secret_key: ""  # Set via SEARXNG_SECRET_KEY environment variable
+  limiter: false
+  image_proxy: false
+  method: "GET"
+  public_instance: false
+
+ui:
+  static_use_hash: true
+  default_theme: simple
+  theme_args:
+    simple_style: auto
+
+outgoing:
+  request_timeout: 10.0
+  max_request_timeout: 15.0
+  pool_connections: 100
+  pool_maxsize: 20
+  enable_http2: true
+  retries: 1
+
+# Required to avoid KeyError: default_doi_resolver
+doi_resolvers:
+  - name: doi.org
+    url: https://doi.org/
+
+# Lightweight engine set for Jetson
+engines:
+  - name: duckduckgo
+    engine: duckduckgo
+    shortcut: ddg
+    disabled: false
+
+  - name: bing
+    engine: bing
+    shortcut: b
+    disabled: false
+
+  - name: wikipedia
+    engine: wikipedia
+    shortcut: wp
+    disabled: false
+
+  - name: google
+    engine: google
+    shortcut: g
+    disabled: false
+
+  - name: youtube
+    engine: youtube_noapi
+    shortcut: yt
+    disabled: false
+
+# Official plugin schema: fully-qualified class name with active flag
+plugins:
+  searx.plugins.hash_plugin.SXNGPlugin:
+    active: true
+  searx.plugins.self_info.SXNGPlugin:
+    active: true
+  searx.plugins.tracker_url_remover.SXNGPlugin:
+    active: true
+  searx.plugins.ahmia_filter.SXNGPlugin:
+    active: true
